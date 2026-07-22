@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naser ElHelaly - Bio Page</title>  <!-- 1-client name + job description -->
+ 
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Lilita+One&family=Patua+One&family=Roboto+Slab:wght@100..900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      background-color: #000;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      padding-bottom: 0px;
+      flex: 1;
+    }
+
+    .cover-photo {
+      width: 100%;
+      height: 230px;
+      margin-top: -1px;
+      background-image: url('WhatsApp Image 2025-12-04 at 1.24.11 AM.jpeg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      animation: fadeInUp 0.1s ease-out;
+    }
+
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      margin: -70px auto 10px;
+      background-size: cover;
+      background-position: center;
+      animation: scaleIn 1s ease-out 1.6s;
+      animation-fill-mode: both;
+    }
+
+    .name {
+      font-size: 1.9rem;
+      font-family: "Arimo", serif;
+      animation: slideInLeft 1s ease-out 2.4s;
+      animation-fill-mode: both;
+    }
+
+    .job-description {
+      font-size: 1.2rem;
+      font-family: "PT Serif", serif;
+      font-style: italic;
+      margin-top: -10px;
+      animation: fadeInUp 1s ease-out 2.8s;
+      animation-fill-mode: both;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      font-family: "PT Serif", serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      animation: fadeInUp 1s ease-out 3.2s;
+      animation-fill-mode: both;
+    }
+
+    .buttons-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .button {
+      font-family: "Lilita One", sans-serif;
+      background-color: #fff;
+      color: #000;
+      padding: 10px 20px;
+      margin: 10px 0;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 20px;
+      transition: background-color 0.3s, transform 0.3s;
+      width: 260px;
+      display: block;
+      text-align: center;
+      animation: fadeInUp 1s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      background-color: #000;
+      color: #fff;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-icons a {
+      animation: fadeInUp 0.4s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .social-icons img {
+      width: 30px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.2);
+    }
+
+    .bio-klick-footer {
+      text-align: center;
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    .bio-klick-footer p {
+      font-family: "PT Serif", serif;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .bio-klick-link {
+      text-decoration: underline;
+      color: #fff;
+      transition: transform 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+
+    .bio-klick-link:hover {
+      transform: scale(1.15);
+      color: #fff;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 900;
+    }
+
+    .menu-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #000;
+      border: none;
+      border-radius: 50%;
+      radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      animation: scaleIn 0.8s ease-out 6.2s;
+      animation-fill-mode: both;
+      z-index: 1001;
+      transition: background-color 0.3s;
+    }
+
+    .menu-button img {
+      width: 52px;
+      height: 52px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .menu-button:hover img {
+      transform: scale(1.1);
+      background-color: #fff;
+      border-radius: 50%;
+      content: url('menu.png');
+
+    }
+
+    .menu-items {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1001;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .menu-link {
+      background-color: #fff;
+      color: #000;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: "Lilita One", sans-serif;
+      font-size: 16px;
+      text-align: center;
+      transition: transform 0.3s, background-color 0.3s, color 0.3s;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .menu-link:hover {
+      transform: scale(1.1);
+      background-color: #000;
+      color: #fff;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="cover-photo"></div>
+    <div class="profile-photo" style="background-image: url('WhatsApp Image 2025-12-03 at 6.53.23 PM.jpeg');"></div> <!-- 2-profile pic -->
+    <h1 class="name">Naser ElHelaly</h1>   <!-- 3-client name -->
+    <p class="job-description">CEO And CO-Founder Of Infinity</p>   <!-- 4-job description -->
+
+    <div class="buttons-section">
+      <a href="tel:+01010012113" class="button" style="animation-delay: 3.7s;">Call Me</a>   <!-- 5-client number -->
+      <a id="downloadContact" class="button" style="animation-delay: 4.2s;">Save Contact</a>
+    </div>
+
+    <div class="social-icons">     <!-- 7-social media ( link + logo (https://www.flaticon.com/) + name ) -->
+      <a href="https://wa.me/201010012113" style="animation-delay: 5s;"><img src="whatsapp.png" alt="Whatsapp icon"/></a>
+      <a href="https://www.facebook.com/share/17dD8vp8Gb/?mibextid=wwXIfr" style="animation-delay: 5.3s;"><img src="facebook-app-symbol (1).png" alt="Facebook icon"/></a>
+      <a href="https://www.instagram.com/nasserelhelaly?igsh=YjBqcmVwOW1iNmk=" style="animation-delay: 5.6s;"><img src="instagram.png" alt="instagram icon"/></a>
+      <a href="https://www.tiktok.com/@nasserelhelaly?_r=1&_t=ZS-91vU391BkKi" style="animation-delay: 5.9s;"><img src="tik-tok (1).png" alt="TikTok icon"/></a>
+    </div>
+
+    <div class="bio-klick-footer">
+      <p>This page was created by 
+        <a href="https://bio-klick.github.io/bio_klick/" target="_blank" class="bio-klick-link">Bio Klick</a>.
+      </p>
+    </div>
+  </div>
+
+  <div id="overlay" onclick="toggleMenu()"></div>
+
+  <button class="menu-button" onclick="toggleMenu()">
+    <img src="menu (1).png" alt="Menu" id="menuIcon"/>
+  </button>
+
+  <div class="menu-items" id="menuItems">
+    <a href="#" class="menu-link" onclick="sharePage()">Share</a>
+    <a href="https://wa.me/201145450096?text=Hello%2C%20I%27m%20interested%20in%20creating%20a%20customized%20Bio%20Page.%20Please%20share%20with%20me%20the%20required%20details%20to%20get%20started.%0A%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D9%85%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D8%B1%D8%B3%D9%84%D9%88%D8%A7%20%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9%20%D9%84%D9%84%D8%A8%D8%AF%D8%A1." class="menu-link" target="_blank">Make Your Bio Page</a>
+  </div>
+
+  <script>
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      const menu = document.getElementById("menuItems");
+      const overlay = document.getElementById("overlay");
+      const icon = document.getElementById("menuIcon");
+      const menuButton = document.querySelector('.menu-button');
+
+      isMenuOpen = !isMenuOpen;
+
+      if (isMenuOpen) {
+        menu.style.display = "flex";
+        overlay.style.display = "block";
+        icon.src = "menu (1).png";
+        radius = "50%";
+        menuButton.style.backgroundColor = "#000";
+        icon.style.filter = "none";
+      } else {
+        menu.style.display = "none";
+        overlay.style.display = "none";
+        icon.src = "menu (1).png";
+        radius = "50%";
+        menuButton.style.backgroundColor = "#000";
+        icon.style.filter = "none";
+      }
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          text: "Check out my profile!",
+          url: "https://bio-klick.github.io/Naser_ElHelaly/"  // 8 and last one - url client name (small letters no space )
+
+        }).then(() => {
+          console.log('Thanks for sharing!');
+        }).catch(console.error);
+      } else {
+        alert('Web Share API is not supported in your browser.');
+      }
+    }
+  document.getElementById("downloadContact").addEventListener("click", function () {
+    const vcfData = `BEGIN:VCARD
+VERSION:3.0
+FN:Naser ElHelaly
+N:ElHelaly;Naser;;;
+TITLE:CEO And CO-Founder Of Infinity
+TEL;TYPE=CELL:+201010012113
+END:VCARD`;
+
+    const blob = new Blob([vcfData], { type: "text/vcard" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Naser ElHelaly.vcf";
+    link.click();
+  });
+  </script>
+</body>
+</html>
